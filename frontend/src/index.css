@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-300;
+}
+
+html.dark body {
+  @apply bg-slate-950 text-slate-100;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+button, input, textarea, select {
+  @apply font-sans;
+}
+
+@layer components {
+  /* Premium Glassmorphic Cards */
+  .glass-card {
+    @apply backdrop-blur-md bg-white/75 border border-slate-200/50 transition-all duration-300;
+    @apply shadow-[0_12px_36px_rgba(0,75,134,0.03)];
+    @apply dark:bg-slate-900/60 dark:border-slate-800/70;
+    @apply dark:shadow-[0_16px_48px_rgba(0,0,0,0.25)];
+  }
+  
+  .glass-card-hover {
+    @apply hover:scale-[1.01] hover:-translate-y-1;
+    @apply hover:shadow-[0_20px_40px_rgba(0,75,134,0.065)] hover:border-slate-300/80;
+    @apply dark:hover:border-indigo-500/30;
+    @apply dark:hover:shadow-[0_20px_40px_rgba(99,102,241,0.08)];
+  }
+
+  .glass-panel {
+    @apply backdrop-blur-lg bg-white/80 border border-slate-200/40;
+    @apply dark:bg-slate-950/70 dark:border-slate-900/40;
+  }
+
+  .glass-input {
+    @apply rounded-2xl border border-slate-200 bg-white/50 outline-none transition duration-300;
+    @apply focus:border-sbiBlue focus:ring-2 focus:ring-sbiBlue/10 focus:bg-white;
+    @apply dark:border-slate-800 dark:bg-slate-900/50 dark:text-white dark:focus:border-sbiBlue dark:focus:ring-sbiBlue/20 dark:focus:bg-slate-900;
+  }
+
+  /* Shimmer Loading Skeleton */
+  .skeleton-shimmer {
+    @apply relative overflow-hidden bg-slate-200/60 dark:bg-slate-900 rounded-2xl;
+  }
+  
+  .skeleton-shimmer::after {
+    @apply absolute inset-0 content-[''];
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: shimmer 1.8s infinite;
+  }
+
+  html.dark .skeleton-shimmer::after {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Hide scrollbars across Chrome, Safari, Edge and Firefox */
+.no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
